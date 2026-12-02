@@ -35,29 +35,29 @@
 
 package io.github.qishr.cascara.macos.menus;
 
+import de.jangassen.MenuToolkit;
+import io.github.qishr.cascara.common.property.Properties;
+import io.github.qishr.cascara.common.service.SPL;
+import io.github.qishr.cascara.ui.menu.CascaraMenus;
+import io.github.qishr.cascara.ui.menu.ObservableMenuFactory;
+import io.github.qishr.cascara.ui.menu.ObservableMenuItem;
+import javafx.application.Platform;
 import javafx.scene.control.Menu;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.stage.Stage;
 
-import de.jangassen.MenuToolkit;
-import io.github.qishr.cascara.common.service.ServiceProvider;
-import io.github.qishr.cascara.common.property.Properties;
-import io.github.qishr.cascara.ui.menu.ObservableMenuFactory;
-import io.github.qishr.cascara.ui.menu.ObservableMenuItem;
-import io.github.qishr.cascara.ui.menu.SystemMenusService;
-
-public class MacosSystemMenus implements SystemMenusService {
+public class CascaraMacosMenus implements CascaraMenus {
     private MenuToolkit tk;
     private Properties properties;
     private ObservableMenuItem menuRoot;
     private ObservableMenuItem appMenu;
     private Runnable onAbout;
     private Runnable onSettings;
-    private Runnable onQuit;
+    private Runnable onQuit = () -> Platform.exit();
 
-    public MacosSystemMenus() {
+    public CascaraMacosMenus() {
         tk = MenuToolkit.toolkit();
     }
 
@@ -65,9 +65,14 @@ public class MacosSystemMenus implements SystemMenusService {
     public Properties getServiceProperties() {
         if (properties == null) {
             properties = new Properties();
-            properties.set("platform", "macOS");
+            properties.set(SPL.ProviderProperty.PLATFORM, "macOS");
         }
         return properties;
+    }
+
+    @Override
+    public ObservableMenuItem getRoot() {
+        return menuRoot;
     }
 
     @Override
@@ -86,19 +91,21 @@ public class MacosSystemMenus implements SystemMenusService {
     public void onQuit() {if (onQuit != null) {onQuit.run();}}
 
     @Override
-    public void setMenuRoot(ObservableMenuItem menuRoot) {
-        this.menuRoot = menuRoot;
-    }
+    public void initialize(Stage stage, String appName) {
+        if (menuRoot != null) {
+            return;
+        }
 
-    @Override
-    public void integrate(Stage stage) {
+        menuRoot = ObservableMenuFactory.createRoot();
+
+        buildAppMenu(appName);
+
         tk.setMenuBar(stage, menuRoot.getMenuBar());
         tk.setApplicationMenu((Menu)appMenu.getMenuItem());
     }
 
     /// Builds the application menu for the macOS menu bar.
-    @Override
-    public ObservableMenuItem buildAppMenu(String appName) {
+    private ObservableMenuItem buildAppMenu(String appName) {
         appMenu = menuRoot.addMenu("app", appName);
 
         appMenu.addMenuItem("about", "About...")
@@ -138,8 +145,9 @@ public class MacosSystemMenus implements SystemMenusService {
     }
 
     @Override
-    public ObservableMenuItem buildWindowMenu() {
-        ObservableMenuItem windowMenu = ObservableMenuFactory.createMenu("window", "Window");
+    public ObservableMenuItem addWindowMenu() {
+        // ObservableMenuItem windowMenu = ObservableMenuFactory.createMenu("window", "Window");
+        ObservableMenuItem windowMenu = menuRoot.addMenu("window", "Window");
 
         ObservableMenuItem minimize = ObservableMenuFactory.createMenuItem(
             "minimize", "Minimize",

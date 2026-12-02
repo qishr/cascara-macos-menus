@@ -44,7 +44,7 @@ module cascara.macos.menus {
 
     exports io.github.qishr.cascara.macos.menus;
 
-    provides io.github.qishr.cascara.ui.menu.SystemMenusService
-        with io.github.qishr.cascara.macos.menus.MacosSystemMenus;
+    provides io.github.qishr.cascara.ui.menu.CascaraMenus
+        with io.github.qishr.cascara.macos.menus.CascaraMacosMenus;
 
 }
