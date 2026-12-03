@@ -24,15 +24,10 @@ dependencies {
 
     // Cascara Dependencies
     implementation "io.github.qishr:cascara-common"
-    implementation "io.github.qishr:cascara-common-io"
-    implementation "io.github.qishr:cascara-format-vsix"
-    implementation "io.github.qishr:cascara-lang-yaml"
-    implementation "io.github.qishr:cascara-schema"
     implementation "io.github.qishr:cascara-ui"
 
     // MacOS Menus
     implementation 'de.jangassen:nsmenufx:3.1.0'
-    // implementation 'net.java.dev.jna:jna:5.7.0'
 }
 
 

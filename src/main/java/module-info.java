@@ -32,7 +32,6 @@
 // you do not wish to do so, delete this exception statement from your
 // version.
 
-
 module cascara.macos.menus {
     requires javafx.base;
     requires transitive javafx.controls;
@@ -46,5 +45,4 @@ module cascara.macos.menus {
 
     provides io.github.qishr.cascara.ui.menu.CascaraMenus
         with io.github.qishr.cascara.macos.menus.CascaraMacosMenus;
-
 }
