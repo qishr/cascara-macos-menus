@@ -20,6 +20,7 @@ dependencies {
 
     // MacOS Menus
     implementation 'de.jangassen:nsmenufx:3.1.0'
+    implementation 'net.java.dev.jna:jna:5.7.0:jpms'
 }
 
 java {
@@ -31,6 +32,12 @@ java {
 javafx {
     version = "25"
     modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.graphics' ]
+}
+
+tasks.register('buildArtifact') {
+    group = 'build'
+    description = 'Builds the module'
+    dependsOn(tasks.named('build'))
 }
 
 configurations.configureEach {
